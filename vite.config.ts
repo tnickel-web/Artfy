@@ -9,6 +9,8 @@ export default defineConfig({
   plugins: [
     react(),
     ViteImageOptimizer({
+      // Raster images only: SVGs would require the optional svgo dependency
+      test: /\.(jpe?g|png|gif|tiff|webp|avif)$/i,
       png: {
         quality: 70,
       },

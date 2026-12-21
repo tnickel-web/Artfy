@@ -122,7 +122,10 @@ export default function Contact(): React.ReactElement {
           </div>
 
           {/* Formular */}
-          <div ref={rightRef} className="reveal [transition-delay:120ms]">
+          <div
+            ref={rightRef}
+            className="reveal [transition-delay:120ms] lg:self-center"
+          >
             <div className="rounded-[2rem] border border-ink/10 bg-white/70 p-6 shadow-[0_40px_80px_-50px_rgba(21,20,19,0.45)] backdrop-blur sm:p-10">
               <ContactForm />
             </div>

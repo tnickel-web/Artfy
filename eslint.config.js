@@ -1,12 +1,12 @@
 import pluginJs from "@eslint/js";
-import importPlugin from "eslint-plugin-import";
+import eslintReact from "@eslint-react/eslint-plugin";
+import { importX } from "eslint-plugin-import-x";
 import eslintPluginPrettier from "eslint-plugin-prettier";
-import pluginReact from "eslint-plugin-react";
 import pluginReactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
-/** @type {import('eslint').Linter.FlatConfig[]} */
+/** @type {import("eslint").Linter.Config[]} */
 export default [
   {
     files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"],
@@ -17,15 +17,14 @@ export default [
   {
     plugins: {
       prettier: eslintPluginPrettier,
-      react: pluginReact,
       "react-hooks": pluginReactHooks,
-      import: importPlugin,
+      "import-x": importX,
     },
     rules: {
       "prettier/prettier": "error",
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
-      "import/order": [
+      "import-x/order": [
         "error",
         {
           groups: [
@@ -40,8 +39,8 @@ export default [
           alphabetize: { order: "asc", caseInsensitive: true },
         },
       ],
-      "import/newline-after-import": "error",
-      "import/no-duplicates": "error",
+      "import-x/newline-after-import": "error",
+      "import-x/no-duplicates": "error",
       "no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
       eqeqeq: "error",
       "no-console": ["warn", { allow: ["warn", "error"] }],
@@ -71,11 +70,7 @@ export default [
   pluginJs.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    ...pluginReact.configs.flat.recommended,
-    settings: {
-      react: {
-        version: "detect",
-      },
-    },
+    files: ["**/*.{ts,tsx}"],
+    ...eslintReact.configs["recommended-typescript"],
   },
 ];

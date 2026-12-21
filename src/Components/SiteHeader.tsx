@@ -10,11 +10,10 @@ export const navItems = [
 
 const SiteHeader = (): React.ReactElement => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 24);
 
   useEffect(() => {
     const onScroll = (): void => setIsScrolled(window.scrollY > 24);
-    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return (): void => window.removeEventListener("scroll", onScroll);
   }, []);

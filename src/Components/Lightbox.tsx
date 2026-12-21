@@ -22,7 +22,7 @@ export default function Lightbox({
   onNavigate,
 }: LightboxProps): React.ReactElement {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const touchStartX = useRef<number | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
   const image = items[index];
   const hasMultiple = items.length > 1;
 
@@ -82,21 +82,21 @@ export default function Lightbox({
   }, [hasMultiple, index, items]);
 
   const onTouchStart = (e: React.TouchEvent): void => {
-    touchStartX.current = e.touches[0].clientX;
+    touchStartXRef.current = e.touches[0].clientX;
   };
 
   const onTouchEnd = (e: React.TouchEvent): void => {
-    if (touchStartX.current === null || !hasMultiple) {
+    if (touchStartXRef.current === null || !hasMultiple) {
       return;
     }
-    const delta = e.changedTouches[0].clientX - touchStartX.current;
+    const delta = e.changedTouches[0].clientX - touchStartXRef.current;
     if (delta > SWIPE_THRESHOLD) {
       prev();
     }
     if (delta < -SWIPE_THRESHOLD) {
       next();
     }
-    touchStartX.current = null;
+    touchStartXRef.current = null;
   };
 
   return createPortal(

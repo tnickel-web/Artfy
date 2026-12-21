@@ -3,9 +3,9 @@ import Logo from "./Logo.tsx";
 import { navItems } from "./SiteHeader.tsx";
 import PersonalInformation from "@/utils/personal-information.ts";
 
-export default function Footer(): React.ReactElement {
-  const year = new Date().getFullYear();
+const year = new Date().getFullYear();
 
+export default function Footer(): React.ReactElement {
   return (
     <footer
       id="impressum"

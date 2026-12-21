@@ -1,0 +1,82 @@
+name: CI
+
+# Quality checks for pull requests. Never deploys anything.
+# Also called by own_deploy.yml, so main is only deployed when these checks pass.
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Cancel outdated runs when new commits are pushed to the same pull request
+  group: ${{ github.event_name == 'pull_request' && format('ci-pr-{0}', github.event.pull_request.number) || format('ci-{0}', github.run_id) }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, format, types & gallery
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint (ESLint, no warnings allowed)
+        run: npm run lint
+
+      - name: Formatting (Prettier)
+        run: npm run format:check
+
+      - name: Type check (TypeScript)
+        run: npm run typecheck
+
+      - name: Gallery images up to date
+        run: npm run check:gallery
+
+  build:
+    name: Production build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Built without EmailJS secrets: only verifies that the site compiles.
+      - name: Build
+        run: npm run build
+
+  audit:
+    name: Dependency audit
+    # Only for pull requests: a newly published advisory must not block deploying main
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high

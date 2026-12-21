@@ -6,10 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint -c eslint.config.js",
-    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,md}\"",
     "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "lint": "eslint -c eslint.config.js --max-warnings=0",
+    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,md}\" \"scripts/**/*.{js,mjs,cjs}\" \"*.{js,ts,json,md}\" \".github/**/*.yml\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,json,css,md}\" \"scripts/**/*.{js,mjs,cjs}\" \"*.{js,ts,json,md}\" \".github/**/*.yml\"",
     "gallery": "node scripts/generate-gallery.mjs",
+    "check:gallery": "node scripts/check-gallery.mjs",
     "prepare": "husky"
   },
   "dependencies": {

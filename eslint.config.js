@@ -56,6 +56,16 @@ export default [
     },
   },
   {
+    files: ["scripts/**/*.{js,mjs,cjs}"],
+    languageOptions: {
+      globals: globals.node,
+    },
+    rules: {
+      "no-console": "off",
+      "@typescript-eslint/explicit-function-return-type": "off",
+    },
+  },
+  {
     ignores: ["node_modules/", "dist/", "build/", "coverage/", "*.d.ts"],
   },
   pluginJs.configs.recommended,

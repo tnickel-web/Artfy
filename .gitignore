@@ -69,3 +69,6 @@ out/
 # Optional: Cypress
 cypress/videos/
 cypress/screenshots/
+
+.env.*
+!.env.example

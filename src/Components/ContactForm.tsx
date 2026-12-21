@@ -14,6 +14,9 @@ interface FormValues {
 
 const initialValues: FormValues = { name: "", phone: "", email: "", idea: "" };
 
+const MIN_FILL_TIME_MS = 3000;
+const HONEYPOT_FIELD = "website";
+
 const toastStyle = {
   background: "#FEFDF8",
   color: "#151413",
@@ -33,6 +36,7 @@ const ContactForm = (): React.ReactElement => {
     null,
   );
   const [isSending, setIsSending] = useState(false);
+  const [renderedAt] = useState(() => Date.now());
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -44,12 +48,33 @@ const ContactForm = (): React.ReactElement => {
   const handleSubmit = (e: FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
 
+    const isBot =
+      Boolean(
+        (
+          formRef.current?.elements.namedItem(
+            HONEYPOT_FIELD,
+          ) as HTMLInputElement | null
+        )?.value,
+      ) || Date.now() - renderedAt < MIN_FILL_TIME_MS;
+    if (isBot) {
+      // Kein Hinweis an Bots: so tun, als wäre alles gesendet
+      toast.success("Email wurde versendet!", { style: toastStyle });
+      setValues(initialValues);
+      setIsChecked(false);
+      return;
+    }
+
+    if (!values.name.trim() || !values.idea.trim()) {
+      setFormError("Bitte Name und Idee ausfüllen.");
+      setErrorTarget(null);
+      return;
+    }
     if (!isChecked) {
       setFormError("Bitte stimmen Sie der Datenverarbeitung zu.");
       setErrorTarget("consent");
       return;
     }
-    if (!values.phone && !values.email) {
+    if (!values.phone.trim() && !values.email.trim()) {
       setFormError(
         "Es muss entweder eine Email oder Telefonnummer angegeben werden",
       );
@@ -97,6 +122,21 @@ const ContactForm = (): React.ReactElement => {
         onSubmit={handleSubmit}
         className="grid gap-4 sm:grid-cols-2"
       >
+        {/* Honeypot: für Menschen unsichtbar und nicht per Tab erreichbar */}
+        <div
+          aria-hidden="true"
+          className="absolute -left-[9999px] h-px w-px overflow-hidden"
+        >
+          <label htmlFor={HONEYPOT_FIELD}>Website</label>
+          <input
+            id={HONEYPOT_FIELD}
+            name={HONEYPOT_FIELD}
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            defaultValue=""
+          />
+        </div>
         <Field
           label="Name"
           name="name"
@@ -104,6 +144,7 @@ const ContactForm = (): React.ReactElement => {
           onChange={handleInputChange}
           required
           autoComplete="name"
+          maxLength={100}
         />
         <Field
           label="Telefonnummer"
@@ -112,6 +153,7 @@ const ContactForm = (): React.ReactElement => {
           value={values.phone}
           onChange={handleInputChange}
           autoComplete="tel"
+          maxLength={30}
           invalid={errorTarget === "contact"}
         />
         <div className="sm:col-span-2">
@@ -122,6 +164,7 @@ const ContactForm = (): React.ReactElement => {
             value={values.email}
             onChange={handleInputChange}
             autoComplete="email"
+            maxLength={254}
             invalid={errorTarget === "contact"}
           />
         </div>
@@ -207,6 +250,7 @@ const Field = ({
   required = false,
   autoComplete,
   invalid = false,
+  maxLength,
 }: {
   label: string;
   name: keyof FormValues;
@@ -216,6 +260,7 @@ const Field = ({
   required?: boolean;
   autoComplete?: string;
   invalid?: boolean;
+  maxLength?: number;
 }): React.ReactElement => (
   <div className="relative">
     <input
@@ -227,6 +272,7 @@ const Field = ({
       placeholder={label}
       required={required}
       autoComplete={autoComplete}
+      maxLength={maxLength}
       aria-invalid={invalid || undefined}
       aria-describedby={invalid ? "form-error" : undefined}
       className="field peer"

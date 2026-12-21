@@ -1,201 +1,218 @@
 import emailjs from "@emailjs/browser";
-import React, { createRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import PersonalInformation from "../utils/personal-information.ts";
-import SocialContactButtons from "./SocialContactButtons.tsx";
-import type { FormEvent, LegacyRef } from "react";
+import { FaArrowRight } from "react-icons/fa";
+import type { FormEvent } from "react";
+import PersonalInformation from "@/utils/personal-information.ts";
 
-interface CustomFormData extends FormData {
+interface FormValues {
   name: string;
   phone: string;
   email: string;
   idea: string;
 }
 
-const ContactForm: React.FC = () => {
-  const [formData, setFormData] = useState<CustomFormData>({
-    ...new FormData(),
+const initialValues: FormValues = { name: "", phone: "", email: "", idea: "" };
 
-    name: "",
-    phone: "",
-    email: "",
-    idea: "",
-  });
+const toastStyle = {
+  background: "#FEFDF8",
+  color: "#151413",
+  border: "1px solid rgba(21,20,19,0.12)",
+  borderRadius: "1rem",
+  padding: "0.9rem 1.1rem",
+  boxShadow: "0 20px 40px -20px rgba(21,20,19,0.35)",
+};
+
+const ContactForm = (): React.ReactElement => {
+  const formRef = useRef<HTMLFormElement>(null);
+  const [values, setValues] = useState<FormValues>(initialValues);
+  const [isChecked, setIsChecked] = useState(false);
   const [formError, setFormError] = useState("");
-
-  const formRef: LegacyRef<HTMLFormElement> = createRef();
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
-    e.preventDefault();
-    const phoneOrEmailMissing: boolean = !formData.phone && !formData.email;
-    if (!isChecked) {
-      setFormError("Bitte stimmen Sie der Datenverarbeitung zu.");
-    } else if (phoneOrEmailMissing) {
-      setFormError(
-        "Es muss entweder eine Email oder Telefonnummer angegeben werden",
-      );
-    } else if (formRef.current) {
-      setFormError("");
-
-      emailjs
-        .sendForm(
-          import.meta.env.VITE_SERVICE_ID,
-          import.meta.env.VITE_TEMPLATE_ID,
-          formRef.current,
-          import.meta.env.VITE_OPTIONS,
-        )
-        .then(
-          (_) => {
-            toast.success("Email wurde versendet!", {
-              style: {
-                background: "bg-base-300",
-                color: "#000",
-                borderRadius: "0.5rem",
-              },
-              duration: 5000,
-            });
-          },
-          () => {
-            toast.error(
-              `Email konnte nicht versendet werden! Schick mir doch direkt eine Email an ${PersonalInformation.email}.`,
-              {
-                style: {
-                  background: "bg-base-300",
-                  color: "#000",
-                  borderRadius: "0.5rem",
-                },
-                duration: 10000,
-              },
-            );
-          },
-        );
-    } else {
-      toast.error("Bitte stimmen Sie der Datenverarbeitung zu.");
-    }
-  };
-
-  const [isChecked, setIsChecked] = useState<boolean>(false);
+  const [isSending, setIsSending] = useState(false);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ): void => {
     const { name, value } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: value,
-    }));
+    setValues((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleCheckboxChange = (): void => {
-    setIsChecked(!isChecked);
+  const handleSubmit = (e: FormEvent<HTMLFormElement>): void => {
+    e.preventDefault();
+
+    if (!isChecked) {
+      setFormError("Bitte stimmen Sie der Datenverarbeitung zu.");
+      return;
+    }
+    if (!values.phone && !values.email) {
+      setFormError(
+        "Es muss entweder eine Email oder Telefonnummer angegeben werden",
+      );
+      return;
+    }
+    if (!formRef.current) {
+      return;
+    }
+
+    setFormError("");
+    setIsSending(true);
+
+    emailjs
+      .sendForm(
+        import.meta.env.VITE_SERVICE_ID,
+        import.meta.env.VITE_TEMPLATE_ID,
+        formRef.current,
+        import.meta.env.VITE_OPTIONS,
+      )
+      .then(
+        () => {
+          toast.success("Email wurde versendet!", {
+            style: toastStyle,
+            duration: 5000,
+          });
+          setValues(initialValues);
+          setIsChecked(false);
+        },
+        () => {
+          toast.error(
+            `Email konnte nicht versendet werden! Schick mir doch direkt eine Email an ${PersonalInformation.email}.`,
+            { style: toastStyle, duration: 10000 },
+          );
+        },
+      )
+      .finally(() => setIsSending(false));
   };
 
   return (
-    <div>
-      <section
-        id="contactForm"
-        className="relative bg-cover bg-center py-10 flex-grow"
+    <>
+      <form
+        ref={formRef}
+        onSubmit={handleSubmit}
+        className="grid gap-4 sm:grid-cols-2"
       >
-        <div className="max-w-full bg-base-100 shadow-lg rounded-lg">
-          <h2 className=" pt-4 text-2xl font-bold  text-center ">
-            So erreichst du mich
-          </h2>
-          <div className="flex items-center justify-center pt-5">
-            <SocialContactButtons />
-          </div>
-          <div className="flex items-center justify-center pt-5">
-            <div className="flex items-center w-3/5">
-              <hr className="flex-1 border-t-2 border-gray-300" />
-              <span className="mx-4 text-lg font-semibold text-gray-600">
-                oder
-              </span>
-              <hr className="flex-1 border-t-2 border-gray-300" />
-            </div>
-          </div>
-          <form
-            ref={formRef}
-            onSubmit={handleSubmit}
-            className="grid grid-cols-2 gap-4 max-w-xl mx-auto p-8 bg-base-100 rounded-lg"
-          >
-            <div className="form-control">
-              <label htmlFor="name" className="label">
-                <span className="label-text">Name</span>
-              </label>
-              <input
-                id="name"
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleInputChange}
-                className="input input-bordered w-full bg-amber-50"
-                required
-              />
-            </div>
-            <div className="form-control">
-              <label htmlFor="phone" className="label">
-                <span className="label-text">Telefonnummer</span>
-              </label>
-              <input
-                id="phone"
-                type="tel"
-                name="phone"
-                value={formData.phone}
-                onChange={handleInputChange}
-                className="input input-bordered w-full bg-amber-50"
-              />
-            </div>
-            <div className="form-control">
-              <label htmlFor="email" className="label">
-                <span className="label-text">E-Mail</span>
-              </label>
-              <input
-                id="email"
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleInputChange}
-                className="input input-bordered w-full bg-amber-50"
-              />
-            </div>
-            <div className="form-control">
-              <label htmlFor="idea" className="label">
-                <span className="label-text">Idee</span>
-              </label>
-              <textarea
-                id="idea"
-                name="idea"
-                value={formData.idea}
-                onChange={handleInputChange}
-                className="textarea textarea-bordered w-full bg-amber-50"
-                required
-                maxLength={2000}
-              ></textarea>
-            </div>
-            <div className="flex items-center col-span-2 mt-4">
-              <input
-                type="checkbox"
-                id="dataProcessing"
-                checked={isChecked}
-                onChange={handleCheckboxChange}
-                className="mr-2 transform -translate-y-5 md:-translate-y-3  h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-              />
-              <div className="">
-                <label htmlFor="dataProcessing" className="text-gray-700 mt-6">
-                  Ich bin damit einverstanden, dass meine personenbezogenen
-                  Daten verarbeitet werden.
-                </label>
-              </div>
-            </div>
-            <button type="submit" className="btn btn-primary w-full mt-4">
-              Absenden
-            </button>
-            {formError && <p className="text-red-500 mt-3 ml-2">{formError}</p>}
-          </form>
+        <Field
+          label="Name"
+          name="name"
+          value={values.name}
+          onChange={handleInputChange}
+          required
+          autoComplete="name"
+        />
+        <Field
+          label="Telefonnummer"
+          name="phone"
+          type="tel"
+          value={values.phone}
+          onChange={handleInputChange}
+          autoComplete="tel"
+        />
+        <div className="sm:col-span-2">
+          <Field
+            label="E-Mail"
+            name="email"
+            type="email"
+            value={values.email}
+            onChange={handleInputChange}
+            autoComplete="email"
+          />
         </div>
-        <Toaster />
-      </section>
-    </div>
+
+        <div className="relative sm:col-span-2">
+          <textarea
+            id="idea"
+            name="idea"
+            value={values.idea}
+            onChange={handleInputChange}
+            placeholder="Idee"
+            required
+            rows={5}
+            maxLength={2000}
+            className="field peer min-h-[9rem] resize-y"
+          />
+          <label htmlFor="idea" className="field-label">
+            Idee
+          </label>
+          <span className="pointer-events-none absolute bottom-3 right-4 text-xs tabular-nums text-ink-muted">
+            {values.idea.length} / 2000
+          </span>
+        </div>
+
+        <label
+          htmlFor="dataProcessing"
+          className="flex cursor-pointer items-start gap-3 pt-2 text-sm leading-relaxed text-ink-soft sm:col-span-2"
+        >
+          <input
+            type="checkbox"
+            id="dataProcessing"
+            checked={isChecked}
+            onChange={() => setIsChecked((v) => !v)}
+            className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-ink/30 accent-[#151413]"
+          />
+          Ich bin damit einverstanden, dass meine personenbezogenen Daten
+          verarbeitet werden.
+        </label>
+
+        {formError && (
+          <p
+            role="alert"
+            className="rounded-xl border border-ember/30 bg-ember/5 px-4 py-3 text-sm font-medium text-[#B3141F] sm:col-span-2"
+          >
+            {formError}
+          </p>
+        )}
+
+        <div className="pt-2 sm:col-span-2">
+          <button
+            type="submit"
+            disabled={isSending}
+            className="btn-primary group w-full sm:w-auto"
+          >
+            {isSending ? "Wird gesendet …" : "Absenden"}
+            <FaArrowRight
+              aria-hidden="true"
+              className="text-xs transition-transform group-hover:translate-x-1"
+            />
+          </button>
+        </div>
+      </form>
+      <Toaster position="bottom-center" />
+    </>
   );
 };
+
+const Field = ({
+  label,
+  name,
+  type = "text",
+  value,
+  onChange,
+  required = false,
+  autoComplete,
+}: {
+  label: string;
+  name: keyof FormValues;
+  type?: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  required?: boolean;
+  autoComplete?: string;
+}): React.ReactElement => (
+  <div className="relative">
+    <input
+      id={name}
+      name={name}
+      type={type}
+      value={value}
+      onChange={onChange}
+      placeholder={label}
+      required={required}
+      autoComplete={autoComplete}
+      className="field peer"
+    />
+    <label htmlFor={name} className="field-label">
+      {label}
+    </label>
+  </div>
+);
 
 export default ContactForm;

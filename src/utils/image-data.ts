@@ -1,62 +1,4 @@
-import bigLeafImg from "@/assets/images/big-leaf.jpg";
-import bigLeaf2Img from "@/assets/images/big-leaf2.jpg";
-import bigLeaf3Img from "@/assets/images/big-leaf3.jpg";
-import bigLeaf4Img from "@/assets/images/big-leaf4.jpg";
-import bigLeaf5Img from "@/assets/images/big-leaf5.jpg";
-import crabImg from "@/assets/images/crab.jpg";
-import featherImg from "@/assets/images/feather.jpg";
-import fishBlueImg from "@/assets/images/Fisch-blau.jpg";
-import fishBlue2Img from "@/assets/images/Fisch-blau2.jpg";
-import fishPinkImg from "@/assets/images/Fisch-pink.jpg";
-import fishPink2Img from "@/assets/images/Fisch-pink2.jpg";
-import gymImg from "@/assets/images/gym.jpg";
-import houseWallImg from "@/assets/images/house-wall.jpg";
-import kaeferImg from "@/assets/images/Kaefer.jpg";
-import kaefer2Img from "@/assets/images/Kaefer2.jpg";
-import kidsRoomImg from "@/assets/images/kids_room.jpg";
-import leavesImg from "@/assets/images/leaves.jpg";
-import mermaidImg from "@/assets/images/mermaid.jpg";
-import muschelKopfImg from "@/assets/images/Muschelkopf.jpg";
-import musterImg from "@/assets/images/muster.jpg";
-import notesImg from "@/assets/images/notes.jpg";
-import notes2Img from "@/assets/images/notes2.jpg";
-import notes3Img from "@/assets/images/notes3.jpg";
-import octopusImg from "@/assets/images/octopus.jpg";
-import pilzImg from "@/assets/images/Pilz.jpg";
-import rainbowImg from "@/assets/images/rainbow.jpg";
-import rainbow2Img from "@/assets/images/rainbow2.jpg";
-import rainbow3Img from "@/assets/images/rainbow3.jpg";
-import rochenImg from "@/assets/images/rochen.jpg";
-import schiffImg from "@/assets/images/schiff.jpg";
-import schuppenImg from "@/assets/images/schuppen.jpg";
-import sos1 from "@/assets/images/sos1.jpg";
-import sos2 from "@/assets/images/sos2.jpg";
-import sos3 from "@/assets/images/sos3.jpg";
-import sos4 from "@/assets/images/sos4.jpg";
-import sos5 from "@/assets/images/sos5.jpg";
-import sos6 from "@/assets/images/sos6.jpg";
-import sos7 from "@/assets/images/sos7.jpg";
-import sos8 from "@/assets/images/sos8.jpg";
-import spaceImg from "@/assets/images/space.jpg";
-import squidImg from "@/assets/images/squid.jpg";
-import storchImg from "@/assets/images/storch.jpg";
-import sunflower2Img from "@/assets/images/sunflower2.jpg";
-import tabaklagerImg from "@/assets/images/tabaklager.jpg";
-import underwaterWomanImg from "@/assets/images/underwater-woman.jpg";
-import unicornImg from "@/assets/images/unicorn.jpg";
-import waldImg from "@/assets/images/wald.jpg";
-import whaleImg from "@/assets/images/whale.jpg";
-import whale2Img from "@/assets/images/whale2.jpg";
-import whale3Img from "@/assets/images/whale3.jpg";
-import whale4Img from "@/assets/images/whale4.jpg";
-import whale5Img from "@/assets/images/whale5.jpg";
-import wieseImg from "@/assets/images/wiese.jpg";
-
-export interface Image {
-  src: string;
-  category: ImageCategory;
-  alt: string;
-}
+import meta from "@/assets/gallery/meta.json";
 
 export enum ImageCategory {
   Kids = "Kinderzimmer & Kitas",
@@ -65,300 +7,345 @@ export enum ImageCategory {
   Business = "Geschäftsräume & Lagerhallen",
 }
 
-export const images: Image[] = [
+export interface Image {
+  /** Vorschaubild für das Raster */
+  thumb: string;
+  /** Große Version für die Lightbox */
+  src: string;
+  width: number;
+  height: number;
+  category: ImageCategory;
+  alt: string;
+}
+
+interface ImageEntry {
+  /** Dateiname ohne Endung aus src/assets/images (Varianten via `npm run gallery`) */
+  file: string;
+  category: ImageCategory;
+  alt: string;
+}
+
+const thumbs = import.meta.glob<string>("@/assets/gallery/thumb/*.webp", {
+  eager: true,
+  import: "default",
+});
+const fulls = import.meta.glob<string>("@/assets/gallery/full/*.webp", {
+  eager: true,
+  import: "default",
+});
+
+const pick = (all: Record<string, string>, file: string): string => {
+  const key = Object.keys(all).find((k) => k.endsWith(`/${file}.webp`));
+  if (!key) {
+    throw new Error(
+      `Galeriebild fehlt: ${file} – bitte npm run gallery ausführen`,
+    );
+  }
+  return all[key];
+};
+
+const entries: ImageEntry[] = [
   // KIDS
   {
-    src: wieseImg,
+    file: "wiese",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Wiese mit Sonne und Schafen in Wolke",
   },
   {
-    src: schiffImg,
+    file: "schiff",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Schiff in Wolke",
   },
   {
-    src: crabImg,
+    file: "crab",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Krabbe in Wolke",
   },
 
   {
-    src: schuppenImg,
+    file: "schuppen",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Pflanzen & Himmel an Schuppenaußenwand",
   },
   {
-    src: rainbow2Img,
+    file: "rainbow2",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Regenbogen auf Schuppenwand",
   },
   {
-    src: rainbow3Img,
+    file: "rainbow3",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Regenbogen auf Schuppenwand",
   },
   {
-    src: rainbowImg,
+    file: "rainbow",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Regenbogen über Tür",
   },
   {
-    src: notesImg,
+    file: "notes",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Musiknoten auf Regenbogenwellen",
   },
   {
-    src: notes2Img,
+    file: "notes2",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Musiknoten auf Regenbogenwellen",
   },
   {
-    src: notes3Img,
+    file: "notes3",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Musiknoten auf Regenbogenwellen",
   },
   {
-    src: bigLeafImg,
+    file: "big-leaf",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von großem Blatt",
   },
   {
-    src: bigLeaf2Img,
+    file: "big-leaf2",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von großem Blatt",
   },
   {
-    src: bigLeaf3Img,
+    file: "big-leaf3",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von großem Blatt",
   },
   {
-    src: bigLeaf4Img,
+    file: "big-leaf4",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von großem Blatt",
   },
   {
-    src: bigLeaf5Img,
+    file: "big-leaf5",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von großem Blatt",
   },
   {
-    src: gymImg,
+    file: "gym",
     category: ImageCategory.Kids,
     alt: "Wandmalerei in Turnraum (SOS-Kinderdorf)",
   },
   {
-    src: spaceImg,
+    file: "space",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Weltraum",
   },
   {
-    src: unicornImg,
+    file: "unicorn",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Einhorn",
   },
   {
-    src: waldImg,
+    file: "wald",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Wald",
   },
   {
-    src: whale2Img,
+    file: "whale2",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Wal",
   },
   {
-    src: kidsRoomImg,
+    file: "kids_room",
     category: ImageCategory.Kids,
     alt: "Wandmalerei in Spielzimmer (SOS-Kinderdorf)",
   },
   {
-    src: featherImg,
+    file: "feather",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Feder (SOS-Kinderdorf)",
   },
   {
-    src: rochenImg,
+    file: "rochen",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Rochen",
   },
   {
-    src: storchImg,
+    file: "storch",
     category: ImageCategory.Kids,
     alt: "Wandmalerei von Storch",
   },
   // BUSINESS
   {
-    src: rochenImg,
+    file: "rochen",
     category: ImageCategory.Business,
     alt: "Wandmalerei von Rochen",
   },
   {
-    src: bigLeafImg,
+    file: "big-leaf",
     category: ImageCategory.Business,
     alt: "Wandmalerei von großem Blatt",
   },
   {
-    src: tabaklagerImg,
+    file: "tabaklager",
     category: ImageCategory.Business,
     alt: "Wandmalerei in Tabaklager",
   },
   // SOS-Kinderdorf
   {
-    src: gymImg,
+    file: "gym",
     category: ImageCategory.SOS,
     alt: "Wandmalerei in Turnraum (SOS-Kinderdorf)",
   },
   {
-    src: kidsRoomImg,
+    file: "kids_room",
     category: ImageCategory.SOS,
     alt: "Wandmalerei in Spielzimmer (SOS-Kinderdorf)",
   },
   {
-    src: featherImg,
+    file: "feather",
     category: ImageCategory.SOS,
     alt: "Wandmalerei von Feder (SOS-Kinderdorf)",
   },
   {
-    src: sos1,
+    file: "sos1",
     category: ImageCategory.SOS,
     alt: "Willkommensbereich Federn (SOS-Kinderdorf)",
   },
   {
-    src: sos2,
+    file: "sos2",
     category: ImageCategory.SOS,
     alt: "Flur Federn (SOS-Kinderdorf)",
   },
   {
-    src: sos3,
+    file: "sos3",
     category: ImageCategory.SOS,
     alt: "Tür Federn (SOS-Kinderdorf)",
   },
   {
-    src: sos4,
+    file: "sos4",
     category: ImageCategory.SOS,
     alt: "Essensbereich Federn (SOS-Kinderdorf)",
   },
   {
-    src: sos5,
+    file: "sos5",
     category: ImageCategory.SOS,
     alt: "Kreativraum Federn (SOS-Kinderdorf)",
   },
   {
-    src: sos6,
+    file: "sos6",
     category: ImageCategory.SOS,
     alt: "Tür Federn (SOS-Kinderdorf)",
   },
   {
-    src: sos7,
+    file: "sos7",
     category: ImageCategory.SOS,
     alt: "Sportraum Federn (SOS-Kinderdorf)",
   },
   {
-    src: sos8,
+    file: "sos8",
     category: ImageCategory.SOS,
     alt: "Flur Federn (SOS-Kinderdorf)",
   },
   // OTHER
   {
-    src: whale4Img,
+    file: "whale4",
     category: ImageCategory.Other,
     alt: "Wandmalerei von Wal",
   },
   {
-    src: whale5Img,
+    file: "whale5",
     category: ImageCategory.Other,
     alt: "Wandmalerei von Wal",
   },
   {
-    src: pilzImg,
+    file: "Pilz",
     category: ImageCategory.Other,
     alt: "Wandmalerei von lila Pilz & Gesicht",
   },
   {
-    src: muschelKopfImg,
+    file: "Muschelkopf",
     category: ImageCategory.Other,
     alt: "Wandmalerei von Frau unter Wasser mit Muschel als Haar",
   },
   {
-    src: fishBlueImg,
+    file: "Fisch-blau",
     category: ImageCategory.Other,
     alt: "Wandmalerei von blauem Fisch",
   },
   {
-    src: fishBlue2Img,
+    file: "Fisch-blau2",
     category: ImageCategory.Other,
     alt: "Wandmalerei von blauem Fisch",
   },
   {
-    src: fishPinkImg,
+    file: "Fisch-pink",
     category: ImageCategory.Other,
     alt: "Wandmalerei von pinkem Fisch",
   },
   {
-    src: fishPink2Img,
+    file: "Fisch-pink2",
     category: ImageCategory.Other,
     alt: "Wandmalerei von pinkem Fisch",
   },
   {
-    src: kaeferImg,
+    file: "Kaefer",
     category: ImageCategory.Other,
     alt: "Wandmalerei von pinkem Fisch",
   },
   {
-    src: kaefer2Img,
+    file: "Kaefer2",
     category: ImageCategory.Other,
     alt: "Wandmalerei von pinkem Fisch",
   },
   {
-    src: underwaterWomanImg,
+    file: "underwater-woman",
     category: ImageCategory.Other,
     alt: "Wandmalerei von blonder Frau unter Wasser",
   },
   {
-    src: leavesImg,
+    file: "leaves",
     category: ImageCategory.Other,
     alt: "Wandmalerei von Blätter",
   },
   {
-    src: whaleImg,
+    file: "whale",
     category: ImageCategory.Other,
     alt: "Wandmalerei von Wal",
   },
   {
-    src: whale3Img,
+    file: "whale3",
     category: ImageCategory.Other,
     alt: "Wandmalerei von Wal 3",
   },
   {
-    src: octopusImg,
+    file: "octopus",
     category: ImageCategory.Other,
     alt: "Wandmalerei von Oktopus",
   },
   {
-    src: sunflower2Img,
+    file: "sunflower2",
     category: ImageCategory.Other,
     alt: "Wandmalerei von Sonnenblume 2",
   },
   {
-    src: musterImg,
+    file: "muster",
     category: ImageCategory.Other,
     alt: "Wandmalerei (Musterfoto)",
   },
   {
-    src: squidImg,
+    file: "squid",
     category: ImageCategory.Other,
     alt: "Wandmalerei von Tintenfisch",
   },
   {
-    src: houseWallImg,
+    file: "house-wall",
     category: ImageCategory.Other,
     alt: "Wandmalerei von Gänseblümchen an Hauswand (Musterfoto)",
   },
   {
-    src: mermaidImg,
+    file: "mermaid",
     category: ImageCategory.Other,
     alt: "Meerjungfrau",
   },
 ];
+
+export const images: Image[] = entries.map(({ file, category, alt }) => ({
+  thumb: pick(thumbs, file),
+  src: pick(fulls, file),
+  ...(meta as Record<string, { width: number; height: number }>)[file],
+  category,
+  alt,
+}));

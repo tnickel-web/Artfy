@@ -18,7 +18,7 @@ export default function Hero(): React.ReactElement {
         src={backgroundImage}
         alt=""
         aria-hidden="true"
-        className="absolute inset-y-0 right-0 -z-10 h-full w-full object-cover object-[55%_50%] lg:w-[135%] lg:object-left-top lg:max-w-none"
+        className="absolute inset-y-0 right-0 -z-10 h-full w-full object-cover object-[55%_50%] lg:w-auto lg:min-w-full lg:max-w-none lg:object-right-top"
       />
       <div
         aria-hidden="true"

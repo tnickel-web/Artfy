@@ -62,7 +62,7 @@ export default function Contact(): React.ReactElement {
 
   return (
     <section
-      id="contactForm"
+      id="contact"
       aria-labelledby="contact-title"
       className="relative py-24 sm:py-32"
     >

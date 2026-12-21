@@ -9,7 +9,7 @@ Die Website ist eine einseitige Präsentation mit Vorstellung, Bildergalerie und
 - [Startseite](https://tamyluga.de/): Wandmalerei, Murals & Fassadengestaltung von Tamy Luga
 - [Über mich](https://tamyluga.de/#aboutMe): Wer Tamara Akova ist und wie sie arbeitet
 - [Galerie](https://tamyluga.de/#gallery): Arbeiten in den Bereichen Kinderzimmer & Kitas, SOS-Kinderdorf, Freie Arbeiten & Urban Art sowie Geschäftsräume & Lagerhallen
-- [Kontakt / Termin vereinbaren](https://tamyluga.de/#contactForm): Telefon, WhatsApp, E-Mail, Instagram, Facebook und Kontaktformular
+- [Kontakt / Termin vereinbaren](https://tamyluga.de/#contact): Telefon, WhatsApp, E-Mail, Instagram, Facebook und Kontaktformular
 - [Impressum](https://tamyluga.de/#impressum): Anbieterangaben
 
 ## Kontakt

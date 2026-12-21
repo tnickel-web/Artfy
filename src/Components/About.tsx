@@ -98,7 +98,7 @@ export default function About(): React.ReactElement {
             </div>
             <div className="lg:col-span-4 lg:justify-self-end">
               <a
-                href="#contactForm"
+                href="#contact"
                 className="btn group bg-cream text-ink hover:-translate-y-0.5 hover:bg-sun"
               >
                 Termin vereinbaren

@@ -65,7 +65,7 @@ export default function Hero(): React.ReactElement {
                 className="text-xs transition-transform group-hover:translate-x-1"
               />
             </a>
-            <a href="#contactForm" className="btn-ghost bg-cream/60">
+            <a href="#contact" className="btn-ghost bg-cream/60">
               Termin vereinbaren
             </a>
           </div>

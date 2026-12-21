@@ -4,7 +4,7 @@ import Logo from "./Logo.tsx";
 export const navItems = [
   { href: "#aboutMe", label: "Über mich" },
   { href: "#gallery", label: "Galerie" },
-  { href: "#contactForm", label: "Termin vereinbaren" },
+  { href: "#contact", label: "Termin vereinbaren" },
   { href: "#impressum", label: "Impressum" },
 ] as const;
 
@@ -58,14 +58,14 @@ const SiteHeader = (): React.ReactElement => {
         <nav aria-label="Hauptnavigation" className="hidden md:block">
           <ul className="flex items-center gap-1">
             {navItems
-              .filter((item) => item.href !== "#contactForm")
+              .filter((item) => item.href !== "#contact")
               .map((item) => (
                 <li key={item.href}>
                   <NavLink {...item} />
                 </li>
               ))}
             <li className="ml-3">
-              <a href="#contactForm" className="btn-primary !py-2.5 !px-5">
+              <a href="#contact" className="btn-primary !py-2.5 !px-5">
                 Termin vereinbaren
               </a>
             </li>

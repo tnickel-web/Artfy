@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://tamyluga.de/sitemap.xml

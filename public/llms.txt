@@ -1,0 +1,25 @@
+# Tamyluga – Wandmalerei, Murals & Fassadengestaltung
+
+> Tamyluga ist das Atelier von Tamara Akova (Tammi, Künstlername Tamy Luga), Malermeisterin und freiberufliche Künstlerin aus Bremen. Sie gestaltet individuelle Wandmalereien, Murals und Fassaden – innen wie außen – in Bremen und Umgebung, aber auch darüber hinaus.
+
+Die Website ist eine einseitige Präsentation mit Vorstellung, Bildergalerie und Kontaktformular. Anfragen sind unverbindlich: Gemeinsam werden Ideen, Raum und Möglichkeiten besprochen, daraus entsteht ein individuelles Konzept, das direkt vor Ort umgesetzt wird.
+
+## Website
+
+- [Startseite](https://tamyluga.de/): Wandmalerei, Murals & Fassadengestaltung von Tamy Luga
+- [Über mich](https://tamyluga.de/#ueber-mich): Wer Tamara Akova ist und wie sie arbeitet
+- [Galerie](https://tamyluga.de/#galerie): Arbeiten in den Bereichen Kinderzimmer & Kitas, SOS-Kinderdorf, Freie Arbeiten & Urban Art sowie Geschäftsräume & Lagerhallen
+- [Kontakt / Termin vereinbaren](https://tamyluga.de/#kontakt): Telefon, WhatsApp, E-Mail, Instagram, Facebook und Kontaktformular
+- [Impressum](https://tamyluga.de/#impressum): Anbieterangaben
+- [Datenschutzerklärung](https://tamyluga.de/datenschutz/): Welche Daten beim Besuch und bei Kontaktanfragen verarbeitet werden
+
+## Kontakt
+
+- Telefon / WhatsApp: +49 163 7159501
+- E-Mail: atelier@tamyluga.de
+- [Instagram](https://www.instagram.com/tamy.luga/)
+- [Facebook](https://www.facebook.com/share/1EgfbFocoa/?mibextid=LQQJ4d)
+
+## Optional
+
+- [Vollständiger Inhalt](https://tamyluga.de/llms-full.txt): Alle Texte der Website inklusive Galeriebeschreibungen und Impressum

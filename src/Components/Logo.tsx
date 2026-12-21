@@ -1,21 +1,21 @@
 import React from "react";
-import leafLogo from "@/assets/Header.png";
+import leafLogo from "@/assets/logo-leaf.webp";
 
 const Logo = ({
   inverted = false,
 }: {
   inverted?: boolean;
 }): React.ReactElement => (
-  <span className="flex items-center gap-2.5">
+  <span className="flex items-center gap-3">
     <img
       src={leafLogo}
       alt=""
-      width={36}
-      height={32}
-      className="h-8 w-9 object-contain"
+      width={54}
+      height={48}
+      className="h-12 w-[3.4rem] object-contain"
     />
     <span
-      className={`font-display text-[1.35rem] font-semibold tracking-tight ${
+      className={`font-display text-2xl font-semibold tracking-tight ${
         inverted ? "text-cream" : "text-ink"
       }`}
     >

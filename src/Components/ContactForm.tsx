@@ -28,6 +28,10 @@ const ContactForm = (): React.ReactElement => {
   const [values, setValues] = useState<FormValues>(initialValues);
   const [isChecked, setIsChecked] = useState(false);
   const [formError, setFormError] = useState("");
+  // Welche Felder der aktuelle Fehler betrifft (für aria-invalid)
+  const [errorTarget, setErrorTarget] = useState<"consent" | "contact" | null>(
+    null,
+  );
   const [isSending, setIsSending] = useState(false);
 
   const handleInputChange = (
@@ -42,12 +46,14 @@ const ContactForm = (): React.ReactElement => {
 
     if (!isChecked) {
       setFormError("Bitte stimmen Sie der Datenverarbeitung zu.");
+      setErrorTarget("consent");
       return;
     }
     if (!values.phone && !values.email) {
       setFormError(
         "Es muss entweder eine Email oder Telefonnummer angegeben werden",
       );
+      setErrorTarget("contact");
       return;
     }
     if (!formRef.current) {
@@ -55,6 +61,7 @@ const ContactForm = (): React.ReactElement => {
     }
 
     setFormError("");
+    setErrorTarget(null);
     setIsSending(true);
 
     emailjs
@@ -105,6 +112,7 @@ const ContactForm = (): React.ReactElement => {
           value={values.phone}
           onChange={handleInputChange}
           autoComplete="tel"
+          invalid={errorTarget === "contact"}
         />
         <div className="sm:col-span-2">
           <Field
@@ -114,6 +122,7 @@ const ContactForm = (): React.ReactElement => {
             value={values.email}
             onChange={handleInputChange}
             autoComplete="email"
+            invalid={errorTarget === "contact"}
           />
         </div>
 
@@ -127,12 +136,16 @@ const ContactForm = (): React.ReactElement => {
             required
             rows={5}
             maxLength={2000}
+            aria-describedby="idea-count"
             className="field peer min-h-[9rem] resize-y"
           />
           <label htmlFor="idea" className="field-label">
             Idee
           </label>
-          <span className="pointer-events-none absolute bottom-3 right-4 text-xs tabular-nums text-ink-muted">
+          <span
+            id="idea-count"
+            className="pointer-events-none absolute bottom-3 right-4 text-xs tabular-nums text-ink-muted"
+          >
             {values.idea.length} / 2000
           </span>
         </div>
@@ -145,6 +158,10 @@ const ContactForm = (): React.ReactElement => {
             type="checkbox"
             id="dataProcessing"
             checked={isChecked}
+            aria-invalid={errorTarget === "consent" || undefined}
+            aria-describedby={
+              errorTarget === "consent" ? "form-error" : undefined
+            }
             onChange={() => setIsChecked((v) => !v)}
             className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-ink/30 accent-[#151413]"
           />
@@ -154,6 +171,7 @@ const ContactForm = (): React.ReactElement => {
 
         {formError && (
           <p
+            id="form-error"
             role="alert"
             className="rounded-xl border border-ember/30 bg-ember/5 px-4 py-3 text-sm font-medium text-[#B3141F] sm:col-span-2"
           >
@@ -188,6 +206,7 @@ const Field = ({
   onChange,
   required = false,
   autoComplete,
+  invalid = false,
 }: {
   label: string;
   name: keyof FormValues;
@@ -196,6 +215,7 @@ const Field = ({
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   required?: boolean;
   autoComplete?: string;
+  invalid?: boolean;
 }): React.ReactElement => (
   <div className="relative">
     <input
@@ -207,6 +227,8 @@ const Field = ({
       placeholder={label}
       required={required}
       autoComplete={autoComplete}
+      aria-invalid={invalid || undefined}
+      aria-describedby={invalid ? "form-error" : undefined}
       className="field peer"
     />
     <label htmlFor={name} className="field-label">

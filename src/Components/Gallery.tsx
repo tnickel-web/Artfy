@@ -142,7 +142,10 @@ const CategoryPanel = ({
           onClick={onToggle}
           className="group flex w-full items-center gap-4 py-6 text-left sm:gap-8 sm:py-8"
         >
-          <span className="w-8 shrink-0 text-xs font-bold tabular-nums tracking-widest text-orange-deep">
+          <span
+            aria-hidden="true"
+            className="w-8 shrink-0 text-xs font-bold tabular-nums tracking-widest text-orange-deep"
+          >
             {String(number).padStart(2, "0")}
           </span>
 
@@ -150,6 +153,8 @@ const CategoryPanel = ({
             <span className="block font-display text-2xl font-medium leading-tight tracking-tight sm:text-4xl">
               {group.category}
             </span>
+            {/* Trennt Titel und Anzahl im vorgelesenen Namen */}
+            <span className="sr-only">, </span>
             <span className="mt-1 block text-sm text-ink-muted">
               {group.items.length}{" "}
               {group.items.length === 1 ? "Arbeit" : "Arbeiten"}
@@ -168,6 +173,8 @@ const CategoryPanel = ({
                 key={image.thumb}
                 src={image.thumb}
                 alt=""
+                width={64}
+                height={64}
                 loading="lazy"
                 className="h-16 w-16 rounded-full border-[3px] border-paper object-cover shadow-md"
               />

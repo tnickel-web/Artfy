@@ -4,7 +4,7 @@ import backgroundImage from "@/assets/bg-new.jpg";
 import spaceImg from "@/assets/gallery/thumb/space.webp";
 import squidImg from "@/assets/gallery/thumb/squid.webp";
 import sunflowerImg from "@/assets/gallery/thumb/sunflower2.webp";
-import leafLogo from "@/assets/Header.png";
+import leafLogo from "@/assets/logo-leaf.webp";
 import titelUnterImg from "/titel_unter_alt.png";
 
 export default function Hero(): React.ReactElement {
@@ -18,6 +18,9 @@ export default function Hero(): React.ReactElement {
         src={backgroundImage}
         alt=""
         aria-hidden="true"
+        width={1600}
+        height={900}
+        fetchPriority="high"
         className="absolute inset-y-0 right-0 -z-10 h-full w-full object-cover object-[55%_50%] lg:w-auto lg:min-w-full lg:max-w-none lg:object-right-top"
       />
       <div
@@ -82,6 +85,8 @@ export default function Hero(): React.ReactElement {
             <img
               src={squidImg}
               alt=""
+              width={800}
+              height={1200}
               className="aspect-[3/4] w-full object-cover"
             />
           </figure>
@@ -90,6 +95,8 @@ export default function Hero(): React.ReactElement {
             <img
               src={sunflowerImg}
               alt=""
+              width={800}
+              height={1067}
               className="aspect-[4/5] w-full object-cover"
             />
           </figure>
@@ -98,15 +105,19 @@ export default function Hero(): React.ReactElement {
             <img
               src={spaceImg}
               alt=""
+              width={800}
+              height={1067}
               className="aspect-[4/3] w-full object-cover object-[50%_40%]"
             />
           </figure>
 
-          <div className="absolute bottom-[10%] left-[6%] grid h-28 w-28 place-items-center rounded-full bg-cream shadow-[0_20px_40px_-20px_rgba(21,20,19,0.5)] sm:h-32 sm:w-32">
+          <div className="absolute bottom-[10%] left-[6%] grid h-32 w-32 place-items-center rounded-full bg-cream shadow-[0_20px_40px_-20px_rgba(21,20,19,0.5)] sm:h-40 sm:w-40">
             <img
               src={leafLogo}
               alt=""
-              className="h-14 w-14 object-contain sm:h-16 sm:w-16"
+              width={128}
+              height={114}
+              className="h-20 w-20 object-contain sm:h-28 sm:w-28"
             />
           </div>
         </div>

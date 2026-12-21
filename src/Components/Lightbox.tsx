@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { HiXMark } from "react-icons/hi2";
 import type { Image } from "@/utils/image-data.ts";
+import { useFocusTrap } from "@/hooks/useFocusTrap.ts";
 
 interface LightboxProps {
   items: Image[];
@@ -22,6 +23,8 @@ export default function Lightbox({
   onNavigate,
 }: LightboxProps): React.ReactElement {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, true);
   const touchStartXRef = useRef<number | null>(null);
   const image = items[index];
   const hasMultiple = items.length > 1;
@@ -101,6 +104,7 @@ export default function Lightbox({
 
   return createPortal(
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={`Vergrößerte Ansicht: ${image.alt}`}
@@ -113,7 +117,8 @@ export default function Lightbox({
       <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <p className="text-sm">
           <span className="font-display text-lg">{title}</span>
-          <span className="ml-3 tabular-nums text-cream/60">
+          {/* Wird beim Blättern vorgelesen */}
+          <span className="ml-3 tabular-nums text-cream/60" aria-live="polite">
             {index + 1} / {items.length}
           </span>
         </p>

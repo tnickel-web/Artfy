@@ -15,7 +15,7 @@ export default {
         orange: {
           DEFAULT: "#FF9700",
           warm: "#F7931E",
-          deep: "#B85E00",
+          deep: "#A85600",
         },
         sun: "#FFCE00",
         ember: "#EF2D39",

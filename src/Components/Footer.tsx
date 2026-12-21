@@ -106,7 +106,7 @@ const Entry = ({
   children: React.ReactNode;
 }): React.ReactElement => (
   <div>
-    <dt className="text-xs font-bold uppercase tracking-[0.18em] text-cream/45">
+    <dt className="text-xs font-bold uppercase tracking-[0.18em] text-cream/60">
       {label}
     </dt>
     <dd className="mt-1 leading-relaxed text-cream/85">{children}</dd>

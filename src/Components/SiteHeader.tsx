@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Logo from "./Logo.tsx";
+import { useFocusTrap } from "@/hooks/useFocusTrap.ts";
 
 export const navItems = [
   { href: "#ueber-mich", label: "Über mich" },
@@ -10,6 +11,8 @@ export const navItems = [
 
 const SiteHeader = (): React.ReactElement => {
   const [isOpen, setIsOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  useFocusTrap(headerRef, isOpen);
   const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 24);
 
   useEffect(() => {
@@ -39,6 +42,7 @@ const SiteHeader = (): React.ReactElement => {
 
   return (
     <header
+      ref={headerRef}
       className={`sticky top-0 z-50 transition-all duration-500 ${
         isScrolled || isOpen
           ? "border-b border-ink/10 bg-cream/85 shadow-[0_8px_30px_-20px_rgba(0,0,0,0.25)] backdrop-blur-lg"
@@ -103,6 +107,7 @@ const SiteHeader = (): React.ReactElement => {
       {/* Mobiles Menü */}
       <div
         id="mobile-menu"
+        inert={!isOpen}
         className={`grid overflow-hidden transition-[grid-template-rows] duration-500 ease-out md:hidden ${
           isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
@@ -124,10 +129,12 @@ const SiteHeader = (): React.ReactElement => {
                 <a
                   href={item.href}
                   onClick={close}
-                  tabIndex={isOpen ? 0 : -1}
                   className="group flex items-baseline gap-4 border-b border-ink/10 py-4 font-display text-4xl"
                 >
-                  <span className="font-sans text-xs font-bold tracking-widest text-orange-deep">
+                  <span
+                    aria-hidden="true"
+                    className="font-sans text-xs font-bold tracking-widest text-orange-deep"
+                  >
                     0{i + 1}
                   </span>
                   <span className="transition group-hover:translate-x-1">

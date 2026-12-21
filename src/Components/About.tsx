@@ -10,7 +10,7 @@ export default function About(): React.ReactElement {
 
   return (
     <section
-      id="aboutMe"
+      id="ueber-mich"
       aria-labelledby="about-title"
       className="py-24 sm:py-32"
     >
@@ -98,7 +98,7 @@ export default function About(): React.ReactElement {
             </div>
             <div className="lg:col-span-4 lg:justify-self-end">
               <a
-                href="#contact"
+                href="#kontakt"
                 className="btn group bg-cream text-ink hover:-translate-y-0.5 hover:bg-sun"
               >
                 Termin vereinbaren

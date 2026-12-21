@@ -58,14 +58,14 @@ export default function Hero(): React.ReactElement {
           />
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#gallery" className="btn-primary group">
+            <a href="#galerie" className="btn-primary group">
               Galerie ansehen
               <FaArrowRight
                 aria-hidden="true"
                 className="text-xs transition-transform group-hover:translate-x-1"
               />
             </a>
-            <a href="#contact" className="btn-ghost bg-cream/60">
+            <a href="#kontakt" className="btn-ghost bg-cream/60">
               Termin vereinbaren
             </a>
           </div>

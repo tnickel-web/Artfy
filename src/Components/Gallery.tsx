@@ -56,7 +56,7 @@ const Gallery = (): React.ReactElement => {
 
   return (
     <section
-      id="gallery"
+      id="galerie"
       aria-labelledby="gallery-title"
       className="bg-paper py-24 sm:py-32"
     >

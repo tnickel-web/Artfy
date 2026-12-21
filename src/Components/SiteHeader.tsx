@@ -2,9 +2,9 @@ import React, { useEffect, useState } from "react";
 import Logo from "./Logo.tsx";
 
 export const navItems = [
-  { href: "#aboutMe", label: "Über mich" },
-  { href: "#gallery", label: "Galerie" },
-  { href: "#contact", label: "Termin vereinbaren" },
+  { href: "#ueber-mich", label: "Über mich" },
+  { href: "#galerie", label: "Galerie" },
+  { href: "#kontakt", label: "Termin vereinbaren" },
   { href: "#impressum", label: "Impressum" },
 ] as const;
 
@@ -58,14 +58,14 @@ const SiteHeader = (): React.ReactElement => {
         <nav aria-label="Hauptnavigation" className="hidden md:block">
           <ul className="flex items-center gap-1">
             {navItems
-              .filter((item) => item.href !== "#contact")
+              .filter((item) => item.href !== "#kontakt")
               .map((item) => (
                 <li key={item.href}>
                   <NavLink {...item} />
                 </li>
               ))}
             <li className="ml-3">
-              <a href="#contact" className="btn-primary !py-2.5 !px-5">
+              <a href="#kontakt" className="btn-primary !py-2.5 !px-5">
                 Termin vereinbaren
               </a>
             </li>

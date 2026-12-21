@@ -75,6 +75,11 @@ export default defineConfig({
   build: {
     rollupOptions: {
       external: [],
+      // Zwei Seiten: Startseite und Datenschutzerklärung
+      input: {
+        main: resolve(import.meta.dirname, "index.html"),
+        datenschutz: resolve(import.meta.dirname, "datenschutz/index.html"),
+      },
     },
   },
   resolve: {

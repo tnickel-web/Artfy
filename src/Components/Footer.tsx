@@ -5,7 +5,15 @@ import PersonalInformation from "@/utils/personal-information.ts";
 
 const year = new Date().getFullYear();
 
-export default function Footer(): React.ReactElement {
+/**
+ * @param linkPrefix Präfix für die Abschnitts-Links, z. B. "/" auf Unterseiten,
+ *   damit "#galerie" zu "/#galerie" (Startseite) wird.
+ */
+export default function Footer({
+  linkPrefix = "",
+}: {
+  linkPrefix?: string;
+}): React.ReactElement {
   return (
     <footer
       id="impressum"
@@ -29,13 +37,21 @@ export default function Footer(): React.ReactElement {
               {navItems.map((item) => (
                 <li key={item.href}>
                   <a
-                    href={item.href}
+                    href={linkPrefix + item.href}
                     className="text-cream/70 transition hover:text-sun"
                   >
                     {item.label}
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/datenschutz/"
+                  className="text-cream/70 transition hover:text-sun"
+                >
+                  Datenschutz
+                </a>
+              </li>
             </ul>
           </nav>
         </div>
@@ -77,9 +93,12 @@ export default function Footer(): React.ReactElement {
           </FooterColumn>
         </div>
 
-        <p className="border-t border-cream/10 pt-8 text-sm text-cream/50">
-          &copy; {year} Tamara Akova. Alle Rechte vorbehalten.
-        </p>
+        <div className="flex flex-col gap-3 border-t border-cream/10 pt-8 text-sm text-cream/50 sm:flex-row sm:justify-between">
+          <p>&copy; {year} Tamara Akova. Alle Rechte vorbehalten.</p>
+          <a href="/datenschutz/" className="transition hover:text-sun">
+            Datenschutzerklärung
+          </a>
+        </div>
       </div>
     </footer>
   );

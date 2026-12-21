@@ -208,8 +208,14 @@ const ContactForm = (): React.ReactElement => {
             onChange={() => setIsChecked((v) => !v)}
             className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-ink/30 accent-[#151413]"
           />
-          Ich bin damit einverstanden, dass meine personenbezogenen Daten
-          verarbeitet werden.
+          <span>
+            Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung
+            meiner Anfrage verarbeitet und übermittelt werden. Mehr dazu in der{" "}
+            <a href="/datenschutz/" target="_blank" className="link">
+              Datenschutzerklärung
+            </a>
+            .
+          </span>
         </label>
 
         {formError && (

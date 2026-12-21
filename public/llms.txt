@@ -11,6 +11,7 @@ Die Website ist eine einseitige Präsentation mit Vorstellung, Bildergalerie und
 - [Galerie](https://tamyluga.de/#galerie): Arbeiten in den Bereichen Kinderzimmer & Kitas, SOS-Kinderdorf, Freie Arbeiten & Urban Art sowie Geschäftsräume & Lagerhallen
 - [Kontakt / Termin vereinbaren](https://tamyluga.de/#kontakt): Telefon, WhatsApp, E-Mail, Instagram, Facebook und Kontaktformular
 - [Impressum](https://tamyluga.de/#impressum): Anbieterangaben
+- [Datenschutzerklärung](https://tamyluga.de/datenschutz/): Welche Daten beim Besuch und bei Kontaktanfragen verarbeitet werden
 
 ## Kontakt
 

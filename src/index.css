@@ -80,6 +80,15 @@
     @apply w-full rounded-xl border border-ink/15 bg-cream px-4 pb-2.5 pt-6 text-base text-ink shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] transition placeholder:text-transparent hover:border-ink/30 focus:border-orange focus:outline-none focus:ring-4 focus:ring-orange/15;
   }
 
+  /* Fließtext-Links und Aufzählungen (z. B. Datenschutzerklärung) */
+  .link {
+    @apply font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4 transition hover:decoration-ink;
+  }
+
+  .list {
+    @apply list-disc space-y-1 pl-6 marker:text-orange-deep;
+  }
+
   .field-label {
     @apply pointer-events-none absolute left-4 top-4 origin-left text-base text-ink-muted transition-all duration-200 peer-focus:top-2 peer-focus:text-xs peer-focus:font-semibold peer-focus:text-orange-deep peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:font-semibold;
   }

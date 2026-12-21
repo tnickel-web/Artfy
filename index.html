@@ -25,6 +25,70 @@
     type="image/png"
     href="/Logo-PNG/Logo-PNG/02-ArtfyLogo-Blatt-Farbe.png"
   />
+
+  <!-- Strukturierte Daten für Suchmaschinen (schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://tamyluga.de/#website",
+        "url": "https://tamyluga.de/",
+        "name": "Tamyluga",
+        "inLanguage": "de-DE",
+        "publisher": { "@id": "https://tamyluga.de/#business" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://tamyluga.de/#webpage",
+        "url": "https://tamyluga.de/",
+        "name": "Tamyluga – Wandmalerei, Murals & Fassadengestaltung in Bremen",
+        "description": "Kreative Wandgestaltung in Bremen: Murals & Wandmalerei für Kinderzimmer, Cafés, Büros und mehr. Innenräume und Außenflächen.",
+        "inLanguage": "de-DE",
+        "isPartOf": { "@id": "https://tamyluga.de/#website" },
+        "about": { "@id": "https://tamyluga.de/#business" },
+        "primaryImageOfPage": "https://tamyluga.de/tammi.jpg"
+      },
+      {
+        "@type": ["LocalBusiness", "HousePainter"],
+        "@id": "https://tamyluga.de/#business",
+        "name": "Tamyluga",
+        "description": "Individuelle Wandmalereien, Murals und Fassadengestaltung – innen und außen – von Malermeisterin und Künstlerin Tamara Akova.",
+        "url": "https://tamyluga.de/",
+        "logo": "https://tamyluga.de/Logo-PNG/Logo-PNG/02-ArtfyLogo-Blatt-Farbe.png",
+        "image": "https://tamyluga.de/tammi.jpg",
+        "telephone": "+49 163 7159501",
+        "email": "atelier@tamyluga.de",
+        "vatID": "DE369127227",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Hastedter Osterdeich 250",
+          "postalCode": "28207",
+          "addressLocality": "Bremen",
+          "addressCountry": "DE"
+        },
+        "areaServed": { "@type": "City", "name": "Bremen" },
+        "founder": { "@id": "https://tamyluga.de/#person" },
+        "knowsAbout": ["Wandmalerei", "Murals", "Fassadengestaltung", "Wandgestaltung", "Urban Art"],
+        "sameAs": [
+          "https://www.instagram.com/tamy.luga/",
+          "https://www.facebook.com/share/1EgfbFocoa/?mibextid=LQQJ4d"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://tamyluga.de/#person",
+        "name": "Tamara Akova",
+        "alternateName": ["Tammi", "Tamy Luga"],
+        "jobTitle": "Malermeisterin und Künstlerin",
+        "image": "https://tamyluga.de/tammi.jpg",
+        "worksFor": { "@id": "https://tamyluga.de/#business" },
+        "sameAs": ["https://www.instagram.com/tamy.luga/"]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 <div id="root"></div>

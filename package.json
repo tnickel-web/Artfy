@@ -9,7 +9,8 @@
     "lint": "eslint -c eslint.config.js",
     "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,md}\"",
     "preview": "vite preview",
-    "gallery": "node scripts/generate-gallery.mjs"
+    "gallery": "node scripts/generate-gallery.mjs",
+    "prepare": "husky"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -50,8 +51,7 @@
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,json,css,md}": [
-      "prettier --write",
-      "git add"
+      "prettier --write"
     ]
   }
 }
